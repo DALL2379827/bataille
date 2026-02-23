@@ -1,0 +1,198 @@
+:root {
+  --primaire: hsl(220, 60%, 25%);
+  --secondaire: hsl(10, 75%, 55%);
+  --fond: hsl(210, 40%, 96%);
+  --carte: hsl(0, 0%, 100%);
+  --ombre: 0 12px 35px hsla(0,0%,0%,0.15);
+  --radius: 14px;
+  --transition: 0.4s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--fond);
+  color: hsl(210, 20%, 20%);
+}
+
+/* HEADER */
+header {
+  background: var(--primaire);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.menu li a {
+  color: white;
+  text-decoration: none;
+  position: relative;
+  transition: var(--transition);
+}
+
+.menu li a:hover {
+  color: var(--secondaire);
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(
+    135deg,
+    var(--primaire),
+    hsl(220, 60%, 35%)
+  );
+  color: white;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* COLLECTION */
+.collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  padding: 3rem;
+}
+
+.card {
+  background: var(--carte);
+  border-radius: var(--radius);
+  box-shadow: var(--ombre);
+  padding: 1.5rem;
+  text-align: center;
+  transition: var(--transition);
+  animation: slideUp 0.8s ease forwards;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card img {
+  width: 20%;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--secondaire);
+  color: white;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background: hsl(10, 75%, 45%);
+}
+
+/* FICHE */
+.carte {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  margin: 3rem;
+  background: var(--carte);
+  border-radius: var(--radius);
+  box-shadow: var(--ombre);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.carte img {
+  width: 250px;
+  border-radius: var(--radius);
+}
+
+.infos h2 {
+  margin-top: 0;
+}
+
+/* FOOTER */
+footer {
+  background: var(--primaire);
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* RESPONSIVE */
+.burger {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: white;
+}
+
+@media (max-width: 768px) {
+
+  .menu {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: var(--primaire);
+    flex-direction: column;
+    width: 200px;
+    padding: 1rem;
+    display: none;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .carte {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 1rem;
+  }
+
+  .collection {
+    padding: 1rem;
+  }
+
+}
